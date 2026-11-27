@@ -121,6 +121,14 @@
     const container = section.querySelector('.max-w-7xl') || section.firstElementChild || section;
     const header = container.querySelector('.mb-8, .mb-10, .mb-12') || container.firstElementChild;
 
+    if (header) {
+      header.querySelectorAll('label, button').forEach((el) => {
+        if (/початківц|beginner/i.test(el.textContent || '')) {
+          el.remove();
+        }
+      });
+    }
+
     [...container.children].forEach((child) => {
       if (child !== header) child.remove();
     });

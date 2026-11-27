@@ -6,6 +6,7 @@
   let swiperInstance = null;
   let lightboxInstance = null;
   let activeFilter = 'all';
+  let activeLangFilter = 'all';
   let selectedBankId = null;
 
   const ENGINE_STYLES = {
@@ -54,31 +55,104 @@
     swiperEl.insertAdjacentElement('afterend', el);
     return el;
   }
+  
+function ensureLangFilterBar(swiperEl) {
+    let bar = document.getElementById('catalog-lang-filters');
+    if (bar) return bar;
+    if (!swiperEl) return null;
+
+    const options = [
+      { id: 'all', label: 'Усі мови' },
+      { id: 'ja', label: 'Японська' },
+      { id: 'en', label: 'Англійська' },
+      { id: 'ja-en', label: 'Японська / Англійська' }
+    ];
+
+    bar = document.createElement('div');
+    bar.id = 'catalog-lang-filters';
+    bar.className = 'w-full flex flex-wrap items-center gap-2 mt-3 mb-6';
+    bar.innerHTML = `
+      <span class="text-xs font-mono uppercase tracking-wider text-slate-400 mr-1">Мова вокалу:</span>
+      ${options
+        .map(
+          (opt) => `
+          <button
+            type="button"
+            data-lang-filter="${opt.id}"
+            aria-pressed="${opt.id === activeLangFilter}"
+            class="min-h-[40px] px-3.5 py-1.5 rounded-xl border text-xs font-medium transition-colors cursor-pointer ${
+              opt.id === activeLangFilter
+                ? 'bg-[#00F0FF]/20 text-[#00F0FF] border-[#00F0FF]'
+                : 'bg-white/5 text-slate-300 border-white/10 hover:border-white/30'
+            }"
+          >
+            ${opt.label}
+          </button>
+        `
+        )
+        .join('')}
+    `;
+
+    // Вставляємо одразу після рядка основних вкладок фільтрів каталогу
+    const catalogSection = document.getElementById('catalog');
+    const firstFilterBtn = catalogSection?.querySelector(FILTER_BTN_SELECTOR);
+    const tabsRow = firstFilterBtn?.parentElement;
+
+    if (tabsRow && tabsRow !== catalogSection) {
+      tabsRow.insertAdjacentElement('afterend', bar);
+    } else {
+      swiperEl.insertAdjacentElement('beforebegin', bar);
+    }
+
+    return bar;
+  }
+
+  function updateLangTabsUI() {
+    document.querySelectorAll('[data-lang-filter]').forEach((btn) => {
+      const isMatch = btn.getAttribute('data-lang-filter') === activeLangFilter;
+      btn.setAttribute('aria-pressed', String(isMatch));
+      btn.className = `min-h-[40px] px-3.5 py-1.5 rounded-xl border text-xs font-medium transition-colors cursor-pointer ${
+        isMatch
+          ? 'bg-[#00F0FF]/20 text-[#00F0FF] border-[#00F0FF]'
+          : 'bg-white/5 text-slate-300 border-white/10 hover:border-white/30'
+      }`;
+    });
+  }
 
   function getFilteredBanks(filter) {
     const all = window.VocaMatch?.voicebanks || [];
     const favs = window.VocaMatch?.getFavorites() || [];
     const key = String(filter || 'all').trim().toLowerCase();
 
+    let list = all;
     if (key === 'free' || key === 'trial') {
-      return all.filter((b) => b.pricingType === 'Free' || b.priceUsd === 0);
+      list = all.filter((b) => b.pricingType === 'Free' || b.priceUsd === 0);
+    } else if (key === 'vocaloid') {
+      list = all.filter((b) => b.engine === 'Vocaloid');
+    } else if (key === 'synthesizer v' || key === 'synthv' || key === 'synthesizer-v') {
+      list = all.filter((b) => b.engine === 'Synthesizer V');
+    } else if (key.includes('utau')) {
+      list = all.filter((b) => b.engine.toLowerCase().includes('utau'));
+    } else if (key === 'ukrainian' || key === 'ua' || key === 'uk' || key.includes('україн')) {
+      list = all.filter((b) => Boolean(b.isUkrainian));
+    } else if (key === 'favorites' || key === 'fav') {
+      list = all.filter((b) => favs.includes(b.id));
     }
-    if (key === 'vocaloid') {
-      return all.filter((b) => b.engine === 'Vocaloid');
+
+    if (activeLangFilter !== 'all') {
+      list = list.filter((b) => {
+        const langs = (b.languages || []).map((l) => l.toLowerCase());
+        const hasJa = langs.some((l) => l.includes('япон') || l.includes('ja'));
+        const hasEn = langs.some((l) => l.includes('англ') || l.includes('en'));
+
+        if (activeLangFilter === 'ja') return hasJa;
+        if (activeLangFilter === 'en') return hasEn;
+        if (activeLangFilter === 'ja-en') return hasJa && hasEn;
+        return true;
+      });
     }
-    if (key === 'synthesizer v' || key === 'synthv' || key === 'synthesizer-v') {
-      return all.filter((b) => b.engine === 'Synthesizer V');
-    }
-    if (key.includes('utau')) {
-      return all.filter((b) => b.engine.toLowerCase().includes('utau'));
-    }
-    if (key === 'ukrainian' || key === 'ua' || key === 'uk' || key.includes('україн')) {
-      return all.filter((b) => Boolean(b.isUkrainian));
-    }
-    if (key === 'favorites' || key === 'fav') {
-      return all.filter((b) => favs.includes(b.id));
-    }
-    return all;
+
+    return list;
   }
   
   function buildSelectorSlide(bank) {
@@ -351,6 +425,8 @@
     if (!wrapper) return;
 
     const spotlight = ensureSpotlightContainer(swiperEl);
+    ensureLangFilterBar(swiperEl);
+    updateLangTabsUI();
     const banks = getFilteredBanks(activeFilter);
 
     
@@ -405,11 +481,18 @@
     initSwiper(swiperEl);
   }
 
-  function bindGlobalEvents() {
+ function bindGlobalEvents() {
     document.addEventListener('click', (e) => {
-     const filterBtn = e.target.closest(FILTER_BTN_SELECTOR);
+      const filterBtn = e.target.closest(FILTER_BTN_SELECTOR);
       if (filterBtn) {
         renderCatalog(getBtnFilterValue(filterBtn));
+        return;
+      }
+
+      const langBtn = e.target.closest('[data-lang-filter]');
+      if (langBtn) {
+        activeLangFilter = langBtn.getAttribute('data-lang-filter') || 'all';
+        renderCatalog(activeFilter);
         return;
       }
 
