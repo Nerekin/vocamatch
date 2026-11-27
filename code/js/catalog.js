@@ -58,25 +58,29 @@
   function getFilteredBanks(filter) {
     const all = window.VocaMatch?.voicebanks || [];
     const favs = window.VocaMatch?.getFavorites() || [];
+    const key = String(filter || 'all').trim().toLowerCase();
 
-    switch (filter) {
-      case 'Free':
-        return all.filter((b) => b.pricingType === 'Free' || b.priceUsd === 0);
-      case 'Vocaloid':
-        return all.filter((b) => b.engine === 'Vocaloid');
-      case 'Synthesizer V':
-        return all.filter((b) => b.engine === 'Synthesizer V');
-      case 'UTAU / OpenUTAU':
-        return all.filter((b) => b.engine === 'UTAU / OpenUTAU');
-      case 'Ukrainian':
-        return all.filter((b) => b.isUkrainian);
-      case 'favorites':
-        return all.filter((b) => favs.includes(b.id));
-      default:
-        return all;
+    if (key === 'free' || key === 'trial') {
+      return all.filter((b) => b.pricingType === 'Free' || b.priceUsd === 0);
     }
+    if (key === 'vocaloid') {
+      return all.filter((b) => b.engine === 'Vocaloid');
+    }
+    if (key === 'synthesizer v' || key === 'synthv' || key === 'synthesizer-v') {
+      return all.filter((b) => b.engine === 'Synthesizer V');
+    }
+    if (key.includes('utau')) {
+      return all.filter((b) => b.engine.toLowerCase().includes('utau'));
+    }
+    if (key === 'ukrainian' || key === 'ua' || key === 'uk' || key.includes('україн')) {
+      return all.filter((b) => Boolean(b.isUkrainian));
+    }
+    if (key === 'favorites' || key === 'fav') {
+      return all.filter((b) => favs.includes(b.id));
+    }
+    return all;
   }
-
+  
   function buildSelectorSlide(bank) {
     const isSelected = bank.id === selectedBankId;
     const priceLabel = bank.priceUsd === 0 ? 'Free' : `~$${bank.priceUsd}`;
