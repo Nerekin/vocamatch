@@ -1,0 +1,320 @@
+[
+  {
+    "id": "hatsune-miku-v4x",
+    "name": "Hatsune Miku V4X",
+    "codeName": "CV01",
+    "developer": "Crypton Future Media",
+    "engine": "Vocaloid",
+    "engineColor": "magenta",
+    "otherEngines": ["Piapro Studio", "NT"],
+    "languages": ["Японська", "Англійська"],
+    "isUkrainian": false,
+    "genres": ["Pop", "Electronic", "Rock"],
+    "pricingType": "Paid",
+    "priceUsd": 160,
+    "technical": {
+      "format": "VOCALOID4 / Piapro Studio",
+      "range": "A3–E5",
+      "phonemizer": "VOCALOID E.V.E.C.",
+      "aliases": "Romaji / X-SAMPA"
+    },
+    "commercialUse": {
+      "status": "yellow",
+      "label": "Потрібна ліцензія PCL",
+      "note": "Некомерційне використання регулюється Piapro Character License (PCL). Для комерційної дистрибуції з ім'ям чи образом Міку потрібна угода або реліз через KARENT."
+    },
+    "vocalModes": ["Original", "Soft", "Solid", "Dark", "Sweet"],
+    "avatar": "./assets/characters/miku-v4x.webp",
+    "demos": [
+      {
+        "title": "Monitoring",
+        "genre": "Electronic/Pop",
+        "src": "./assets/audio/Miku - Monitoring (Electronic/Pop).mp3"
+      },
+      {
+        "title": "Hated by Life Itself",
+        "genre": "Emotional Rock",
+        "src": "./assets/audio/Miku - Hated by Life Itself (Rock/Emotional Rock).mp3"
+      },
+      {
+        "title": "Kimagure Mercy",
+        "genre": "Pop/Dance",
+        "src": "./assets/audio/Miku - Kimagure Mercy (Pop/Dance).mp3"
+      },
+      {
+        "title": "Marshmallow",
+        "genre": "Pop/Rock",
+        "src": "./assets/audio/Miku - Marshmallow (Pop/Rock).mp3"
+      }
+    ]
+  },
+  {
+    "id": "kagamine-rin-len-v4x",
+    "name": "Kagamine Rin & Len V4X",
+    "codeName": "CV02",
+    "developer": "Crypton Future Media",
+    "engine": "Vocaloid",
+    "engineColor": "magenta",
+    "otherEngines": ["Piapro Studio"],
+    "languages": ["Японська", "Англійська"],
+    "isUkrainian": false,
+    "genres": ["Rock", "Pop", "Ballad"],
+    "pricingType": "Paid",
+    "priceUsd": 160,
+    "technical": {
+      "format": "VOCALOID4 / Piapro Studio",
+      "range": "Rin: F3–C#5 / Len: A2–D4",
+      "phonemizer": "VOCALOID E.V.E.C.",
+      "aliases": "Romaji / X-SAMPA"
+    },
+    "commercialUse": {
+      "status": "yellow",
+      "label": "Потрібна ліцензія PCL",
+      "note": "Для некомерційних робіт діє Piapro Character License (PCL). Комерційне використання імені чи образу потребує офіційного дозволу або KARENT."
+    },
+    "vocalModes": ["Rin: Power / Warm / Sweet", "Len: Power / Cold / Serious"],
+    "avatar": "./assets/characters/rin-len-v4x.webp",
+    "demos": [
+      {
+        "title": "Lost One's Weeping",
+        "genre": "Rock",
+        "src": "./assets/audio/Rin - Lost One's Weeping (Rock).mp3"
+      },
+      {
+        "title": "Honeymoon Un Deux Trois",
+        "genre": "Pop/Ballad",
+        "src": "./assets/audio/Rin - Honeymoon Un Deux Trois (Pop/Ballad).mp3"
+      },
+      {
+        "title": "Young Girl A",
+        "genre": "Rock/Alternative",
+        "src": "./assets/audio/Rin - Young Girl A (Rock/Alternative).mp3"
+      }
+    ]
+  },
+  {
+    "id": "megpoid-gumi-v6",
+    "name": "GUMI (AI Megpoid)",
+    "codeName": "Megpoid",
+    "developer": "INTERNET Co., Ltd.",
+    "engine": "Vocaloid",
+    "engineColor": "magenta",
+    "otherEngines": ["Synthesizer V"],
+    "languages": ["Японська", "Англійська"],
+    "isUkrainian": false,
+    "genres": ["Rock", "Electronic", "Pop"],
+    "pricingType": "Paid",
+    "priceUsd": 90,
+    "technical": {
+      "format": "VOCALOID6 AI",
+      "range": "F3–A4",
+      "phonemizer": "VOCALOID:AI Multilingual",
+      "aliases": "Romaji / English"
+    },
+    "commercialUse": {
+      "status": "yellow",
+      "label": "Аудіо дозволено, образ — за правилами",
+      "note": "Синтезований вокал дозволено використовувати комерційно за EULA. Використання імені GUMI / Megpoid та ілюстрації регулюється гайдлайнами INTERNET Co., Ltd."
+    },
+    "vocalModes": ["VOCALOID:AI Natural", "Style Presets"],
+    "avatar": "./assets/characters/gumi-v6.webp",
+    "demos": [
+      {
+        "title": "ECHO",
+        "genre": "Electronic/English",
+        "src": "./assets/audio/GUMI - ECHO (Electronic/English).mp3"
+      },
+      {
+        "title": "False Hope",
+        "genre": "Rock/Alternative",
+        "src": "./assets/audio/GUMI - False Hope (Rock/Alternative).mp3"
+      },
+      {
+        "title": "System32",
+        "genre": "Rock/Glitch",
+        "src": "./assets/audio/GUMI - System32 (Rock/Glitch).mp3"
+      }
+    ]
+  },
+  {
+    "id": "kasane-teto-sv",
+    "name": "Kasane Teto AI",
+    "codeName": "0401",
+    "developer": "TWINDRILL / AH-Software",
+    "engine": "Synthesizer V",
+    "engineColor": "cyan",
+    "otherEngines": ["UTAU / OpenUTAU"],
+    "languages": ["Японська", "Англійська"],
+    "isUkrainian": false,
+    "genres": ["Electronic", "Rock", "Pop"],
+    "pricingType": "Paid",
+    "priceUsd": 89,
+    "technical": {
+      "format": "Synthesizer V Studio AI",
+      "range": "G3–E5",
+      "phonemizer": "Cross-lingual AI",
+      "aliases": "Romaji / ARPAbet"
+    },
+    "commercialUse": {
+      "status": "green",
+      "label": "Дозволено для інді-релізів",
+      "note": "Комерційна монетизація треків на стримінгах для незалежних авторів дозволена за умовами TWINDRILL та AH-Software. Для великих корпоративних проєктів потрібне погодження."
+    },
+    "vocalModes": ["Joyful", "Cute", "Power", "Mellow"],
+    "avatar": "./assets/characters/teto-sv.webp",
+    "demos": [
+      {
+        "title": "Override",
+        "genre": "Electronic/Hyperpop",
+        "src": "./assets/audio/Teto SV - Override (Electronic/Hyperpop).mp3"
+      },
+      {
+        "title": "Ragebait",
+        "genre": "Rock/Aggressive",
+        "src": "./assets/audio/Teto SV - Ragebait (Rock/Aggressive).mp3"
+      },
+      {
+        "title": "Teto Territory",
+        "genre": "Rock/Pop",
+        "src": "./assets/audio/Teto SV - Teto Territory (Rock/Pop).mp3"
+      },
+      {
+        "title": "Mesmerizer (feat. Miku)",
+        "genre": "Electronic/Dance",
+        "src": "./assets/audio/Teto + Miku(for teto) - Mesmerizer (Electronic/Dance).mp3"
+      },
+      {
+        "title": "Machine Love",
+        "genre": "Electronic/Pop",
+        "src": "./assets/audio/Teto Machine Love (Electronic/Pop).mp3"
+      }
+    ]
+  },
+  {
+    "id": "eleanor-forte-lite",
+    "name": "Eleanor Forte Lite",
+    "codeName": "SV-EF",
+    "developer": "Dreamtonics / ANiCUTE",
+    "engine": "Synthesizer V",
+    "engineColor": "cyan",
+    "otherEngines": [],
+    "languages": ["Англійська"],
+    "isUkrainian": false,
+    "genres": ["Ballad", "Pop"],
+    "pricingType": "Free",
+    "priceUsd": 0,
+    "technical": {
+      "format": "Synthesizer V Basic (Lite)",
+      "range": "G3–D5",
+      "phonemizer": "ARPAbet (English)",
+      "aliases": "ARPAbet"
+    },
+    "commercialUse": {
+      "status": "red",
+      "label": "Тільки некомерційне (Lite)",
+      "note": "Lite-версія безкоштовна для навчання, демо та некомерційних каверів (обов'язково вказувати Lite у титрах). Для комерції потрібна повна версія Eleanor Forte AI."
+    },
+    "vocalModes": ["Standard (Lite)"],
+    "avatar": "./assets/characters/eleanor-forte.webp",
+    "demos": [
+      {
+        "title": "A Stainless Life",
+        "genre": "Ballad/Indie",
+        "src": "./assets/audio/Eleanor Forte - A Stainless Life (Ballad/Indie).mp3"
+      },
+      {
+        "title": "Weather Girl",
+        "genre": "Pop/Indie",
+        "src": "./assets/audio/Eleanor Forte - Weather Girl (Pop/Indie).mp3"
+      },
+      {
+        "title": "Wicked",
+        "genre": "Ballad/Dark Pop",
+        "src": "./assets/audio/Eleanor Forte - Wicked (Ballad/Dark Pop).mp3"
+      }
+    ]
+  },
+  {
+    "id": "kasane-teto-utau",
+    "name": "Kasane Teto (UTAU)",
+    "codeName": "0401-UTAU",
+    "developer": "TWINDRILL",
+    "engine": "UTAU / OpenUTAU",
+    "engineColor": "violet",
+    "otherEngines": ["Synthesizer V"],
+    "languages": ["Японська", "Англійська"],
+    "isUkrainian": false,
+    "genres": ["Rock", "Electronic"],
+    "pricingType": "Free",
+    "priceUsd": 0,
+    "technical": {
+      "format": "UTAU VCV / CVVC (OpenUTAU)",
+      "range": "A3–E5",
+      "phonemizer": "JA VCV / EN VCCV",
+      "aliases": "Hiragana / Romaji"
+    },
+    "commercialUse": {
+      "status": "green",
+      "label": "Безкоштовно (інді-монетизація)",
+      "note": "Повністю безкоштовний войсбанк. Дозволено некомерційне та обмежене інді-комерційне використання з дотриманням правил TWINDRILL."
+    },
+    "vocalModes": ["Normal", "Whisper", "Sakebi (Shout)", "Rikimi"],
+    "avatar": "./assets/characters/teto-utau.webp",
+    "demos": [
+      {
+        "title": "Yoshiwara Lament",
+        "genre": "Rock/Dark Rock",
+        "src": "./assets/audio/Teto UTAU - Yoshiwara Lament (Rock/Dark Rock).mp3"
+      },
+      {
+        "title": "Letter to the Black World",
+        "genre": "Experimental/Dark Electronic",
+        "src": "./assets/audio/Teto - Letter to the Black World (Experimental/Dark Electronic).mp3"
+      }
+    ]
+  },
+  {
+    "id": "adachi-rei",
+    "name": "Adachi Rei",
+    "codeName": "AR-01",
+    "developer": "Missile39",
+    "engine": "UTAU / OpenUTAU",
+    "engineColor": "violet",
+    "otherEngines": [],
+    "languages": ["Японська"],
+    "isUkrainian": false,
+    "genres": ["Electronic", "Pop"],
+    "pricingType": "Free",
+    "priceUsd": 0,
+    "technical": {
+      "format": "UTAU CV / OpenUTAU (Synthesized)",
+      "range": "G3–F5",
+      "phonemizer": "JA CV",
+      "aliases": "Hiragana / Romaji"
+    },
+    "commercialUse": {
+      "status": "green",
+      "label": "Безкоштовно (з вказанням автора)",
+      "note": "Унікальний штучно синтезований тембр без живого актора озвучення. Дозволено вільне та інді-комерційне використання за умови зазначення Adachi Rei."
+    },
+    "vocalModes": ["Default Robot", "Soft Synth"],
+    "avatar": "./assets/characters/adachi-rei.webp",
+    "demos": [
+      {
+        "title": "Dance Delightful",
+        "genre": "Electronic/Dance",
+        "src": "./assets/audio/Adachi Rei - Dance Delightful (Electronic/Dance).mp3"
+      },
+      {
+        "title": "Heat Abnormal",
+        "genre": "Electronic/Experimental",
+        "src": "./assets/audio/Adachi Rei - Heat Abnormal (Electronic/Experimental).mp3"
+      },
+      {
+        "title": "UTAUbot",
+        "genre": "Experimental/Glitch",
+        "src": "./assets/audio/Adachi Rei - UTAUbot (Experimental/Glitch).mp3"
+      }
+    ]
+  }
+]
