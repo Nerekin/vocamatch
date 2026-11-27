@@ -8,58 +8,58 @@
     {
       id: 'genre',
       title: 'Крок 1 із 5: Оберіть жанр треку',
-      beginnerHint: 'Оберіть стиль музики, яку ви плануєте писати — це впливає на характер і подачу голосу.',
-      proHint: 'Фільтрація за рекомендованими жанрами та вокальними модами (Vocal Modes) із бази.',
+      beginnerHint: 'Порада для старту: просто оберіть стиль вашого треку — ми самі підберемо голос, який звучатиме органічно.',
+      proHint: 'PRO-режим: фільтрація за цільовими жанрами, динамікою подачі та доступними Vocal Modes.',
       options: [
-        { value: 'any', label: 'Будь-який жанр', sub: 'Показати всі напрямки' },
-        { value: 'Pop', label: 'Pop / J-Pop', sub: 'Чистий, яскравий вокал' },
-        { value: 'Rock', label: 'Rock / Alternative', sub: 'Потужна та агресивна подача' },
-        { value: 'Electronic', label: 'Electronic / Dance', sub: 'Чіткі атаки, глітч, гіперпоп' },
-        { value: 'Ballad', label: 'Ballad / Indie', sub: 'М’який та емоційний тембр' }
+        { value: 'any', label: 'Будь-який жанр', beginnerSub: 'Показати всі голоси', proSub: 'Без обмежень по жанру' },
+        { value: 'Pop', label: 'Pop / J-Pop', beginnerSub: 'Легкий, чистий голос для поп-пісень', proSub: 'Яскраві форманти, Soft / Sweet modes' },
+        { value: 'Rock', label: 'Rock / Alternative', beginnerSub: 'Гучний та енергійний вокал під гітари', proSub: 'Висока атака, Power / Solid / Sakebi' },
+        { value: 'Electronic', label: 'Electronic / Dance', beginnerSub: 'Сучасне електронне або робо-звучання', proSub: 'Чіткі транзієнти, Glitch / Hyperpop' },
+        { value: 'Ballad', label: 'Ballad / Indie', beginnerSub: 'М’який і душевний голос для спокійних треків', proSub: 'Низький динамічний поріг, Mellow / Soft' }
       ]
     },
     {
       id: 'language',
       title: 'Крок 2 із 5: Мова вокалу',
-      beginnerHint: 'Якою мовою має співати віртуальний вокаліст у вашому проєкті?',
-      proHint: 'Враховується нативна підтримка фонемайзерів (JA VCV / ARPAbet / Cross-lingual AI).',
+      beginnerHint: 'Порада для старту: оберіть мову, якою написаний текст вашої пісні.',
+      proHint: 'PRO-режим: враховується нативна фонетична база (JA VCV / CV / ARPAbet) та Cross-lingual AI.',
       options: [
-        { value: 'any', label: 'Будь-яка мова', sub: 'Японська або англійська' },
-        { value: 'Японська', label: 'Японська', sub: 'Нативні бібліотеки та VCV' },
-        { value: 'Англійська', label: 'Англійська', sub: 'English VB або Cross-lingual' }
+        { value: 'any', label: 'Будь-яка мова', beginnerSub: 'Японська або англійська', proSub: 'Усі доступні фонемайзери' },
+        { value: 'Японська', label: 'Японська', beginnerSub: 'Для аніме-каверів та J-Pop', proSub: 'Hiragana / Romaji / JA VCV & CV' },
+        { value: 'Англійська', label: 'Англійська', beginnerSub: 'Для англомовних треків', proSub: 'English ARPAbet / Cross-lingual AI' }
       ]
     },
     {
       id: 'budget',
       title: 'Крок 3 із 5: Бюджет на войсбанк',
-      beginnerHint: 'Є повністю безкоштовні голоси для старту без вкладень.',
-      proHint: 'Порівняння Free / Lite бібліотек із комерційними ліцензіями Paid.',
+      beginnerHint: 'Порада для старту: якщо ви тільки пробуєте, сміливо обирайте «Тільки безкоштовні» — їх достатньо для перших треків.',
+      proHint: 'PRO-режим: сегментація Free / Lite бібліотек та платних комерційних бандлів ($89–$160).',
       options: [
-        { value: 'any', label: 'Будь-який бюджет', sub: 'Усі варіанти ($0 – $160+)' },
-        { value: 'free', label: 'Тільки безкоштовні ($0)', sub: 'OpenUTAU та SynthV Lite' },
-        { value: 'under100', label: 'До $100', sub: 'Оптимальний баланс ціни та якості' }
+        { value: 'any', label: 'Будь-який бюджет', beginnerSub: 'Показати і безкоштовні, і платні', proSub: 'Повний діапазон $0 – $160+' },
+        { value: 'free', label: 'Тільки безкоштовні ($0)', beginnerSub: 'Можна завантажити й спробувати прямо зараз', proSub: 'OpenUTAU (Free) та SynthV Basic Lite' },
+        { value: 'under100', label: 'До $100', beginnerSub: 'Оптимальна ціна за професійний голос', proSub: 'AI-банки середнього сегмента ($0–$90)' }
       ]
     },
     {
       id: 'license',
-      title: 'Крок 4 із 5: Тип ліцензії (Commercial Use)',
-      beginnerHint: 'Якщо плануєте викладати трек на Spotify чи монетизувати на YouTube — оберіть комерційне використання.',
-      proHint: 'Перевірка EULA, Piapro Character License (PCL) та обмежень Lite-версій.',
+      title: 'Крок 4 із 5: Як плануєте використовувати трек?',
+      beginnerHint: 'Порада для старту: для YouTube без монетизації чи навчання підходить будь-який голос. Для Spotify — обирайте комерційний.',
+      proHint: 'PRO-режим: фільтрація за EULA, Piapro Character License (PCL) та обмеженнями Lite-версій.',
       options: [
-        { value: 'any', label: 'Особистий / Некомерційний', sub: 'Кавери, навчання, демо без монетизації' },
-        { value: 'commercial', label: 'Комерційний реліз (Commercial Use)', sub: 'Стримінги та монетизація (виключає Lite)' }
+        { value: 'any', label: 'Для себе / Навчання', beginnerSub: 'Кавери, тренування, демо без продажу', proSub: 'Non-commercial + Lite дозволено' },
+        { value: 'commercial', label: 'Хочу заробляти (Commercial Use)', beginnerSub: 'Стримінги, продаж бітів, монетизація', proSub: 'Тільки дозволені EULA / інді-ліцензії (без Lite)' }
       ]
     },
     {
       id: 'engine',
-      title: 'Крок 5 із 5: Бажаний двигун синтезу',
-      beginnerHint: 'Не знаєте, що обрати? Залиште «Будь-який» — система підкаже найкращий варіант.',
-      proHint: 'Вибір між VOCALOID4/6, Synthesizer V Studio AI та UTAU / OpenUTAU.',
+      title: 'Крок 5 із 5: Програма (двигун синтезу)',
+      beginnerHint: 'Порада для старту: не знаєте, чим вони відрізняються? Залиште «Будь-який» — ми підберемо найкращий варіант.',
+      proHint: 'PRO-режим: вибір середовища рендерингу (VOCALOID4/6, Synthesizer V Studio AI, OpenUTAU).',
       options: [
-        { value: 'any', label: 'Будь-який двигун', sub: 'Порівняти всі платформи' },
-        { value: 'Synthesizer V', label: 'Synthesizer V', sub: 'Максимальна реалістичність AI' },
-        { value: 'Vocaloid', label: 'Vocaloid', sub: 'Класичні культові голоси' },
-        { value: 'UTAU / OpenUTAU', label: 'UTAU / OpenUTAU', sub: 'Повністю безкоштовна платформа' }
+        { value: 'any', label: 'Будь-яка програма', beginnerSub: 'Підказати найкращий варіант', proSub: 'Усі 3 двигуни в порівнянні' },
+        { value: 'Synthesizer V', label: 'Synthesizer V', beginnerSub: 'Звучить максимально схоже на живу людину', proSub: 'SynthV AI / Basic, Cross-lingual' },
+        { value: 'Vocaloid', label: 'Vocaloid', beginnerSub: 'Найвідоміші класичні голоси (Miku, Rin, GUMI)', proSub: 'VOCALOID4 / V6 / Piapro Studio' },
+        { value: 'UTAU / OpenUTAU', label: 'UTAU / OpenUTAU', beginnerSub: 'Повністю безкоштовна програма від спільноти', proSub: 'OpenUTAU, VCV / CVVC / CV' }
       ]
     }
   ];
@@ -87,58 +87,31 @@
   const getBanks = () => window.VocaMatch?.voicebanks || [];
   const getUsdRate = () => Number(window.VocaMatch?.nbuRates?.usd) || 41.5;
 
-  // =========================================================================
-  // Match Score (%)
-  // =========================================================================
-
   function computeMatchScore(bank) {
     let score = 0;
     const { genre, language, budget, license, engine } = state.answers;
 
-    // 1. Жанр (25%)
-    if (genre === 'any' || (bank.genres || []).includes(genre)) {
-      score += 25;
-    } else {
-      score += 5;
-    }
+    if (genre === 'any' || (bank.genres || []).includes(genre)) score += 25;
+    else score += 5;
 
-    // 2. Мова (20%)
-    if (language === 'any' || (bank.languages || []).includes(language)) {
-      score += 20;
-    }
+    if (language === 'any' || (bank.languages || []).includes(language)) score += 20;
 
-    // 3. Бюджет (20%)
-    if (budget === 'any') {
-      score += 20;
-    } else if (budget === 'free' && bank.priceUsd === 0) {
-      score += 20;
-    } else if (budget === 'under100' && bank.priceUsd <= 100) {
-      score += 20;
-    } else if (budget === 'under100' && bank.priceUsd > 100) {
-      score += 5;
-    }
+    if (budget === 'any') score += 20;
+    else if (budget === 'free' && bank.priceUsd === 0) score += 20;
+    else if (budget === 'under100' && bank.priceUsd <= 100) score += 20;
+    else if (budget === 'under100' && bank.priceUsd > 100) score += 5;
 
-    // 4. Ліцензія (20%)
     const licStatus = bank.commercialUse?.status;
-    if (license === 'any') {
-      score += 20;
-    } else if (license === 'commercial') {
+    if (license === 'any') score += 20;
+    else if (license === 'commercial') {
       if (licStatus === 'green') score += 20;
       else if (licStatus === 'yellow') score += 14;
-      // red (Lite) = 0 балів
     }
 
-    // 5. Двигун (15%)
-    if (engine === 'any' || bank.engine === engine) {
-      score += 15;
-    }
+    if (engine === 'any' || bank.engine === engine) score += 15;
 
     return Math.min(100, Math.max(0, score));
   }
-
-  // =========================================================================
-  // Ініціалізація секції #configurator
-  // =========================================================================
 
   function ensureWorkspace() {
     const section = document.getElementById('configurator');
@@ -157,14 +130,17 @@
     workspace.className = 'grid grid-cols-1 lg:grid-cols-12 gap-8 items-start';
     workspace.innerHTML = `
       <!-- Ліва колонка: 5-кроковий конфігуратор -->
-      <div class="lg:col-span-7 rounded-2xl bg-[#12141D] border border-white/10 p-5 sm:p-6 space-y-6">
+      <div class="lg:col-span-7 rounded-2xl bg-[#12141D] border border-white/10 p-5 sm:p-6 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
           <div>
-            <span id="cfg-step-counter" class="text-xs font-mono text-[#00F0FF] uppercase tracking-wider">Крок 1 із 5</span>
+            <div class="flex items-center gap-2">
+              <span id="cfg-step-counter" class="text-xs font-mono text-[#00F0FF] uppercase tracking-wider">Крок 1 із 5</span>
+              <span id="cfg-mode-badge" class="px-2 py-0.5 rounded-md text-[11px] font-mono border"></span>
+            </div>
             <h3 id="cfg-step-title" class="text-xl font-bold text-white mt-1"></h3>
           </div>
 
-          <label class="inline-flex items-center gap-2.5 cursor-pointer min-h-[48px] px-3 rounded-xl bg-[#0B0C10] border border-white/15">
+          <label class="inline-flex items-center gap-2.5 cursor-pointer min-h-[48px] px-3.5 rounded-xl bg-[#0B0C10] border border-white/15 hover:border-[#00F0FF]/50 transition-colors">
             <input type="checkbox" id="cfg-beginner-toggle" checked class="w-4 h-4 accent-[#00F0FF]" />
             <span class="text-xs font-medium text-slate-200">Режим для початківців</span>
           </label>
@@ -175,7 +151,8 @@
           <div id="cfg-progress-bar" class="h-full bg-gradient-to-r from-[#FF007A] via-[#6C00FF] to-[#00F0FF] transition-all duration-300" style="width: 20%"></div>
         </div>
 
-        <p id="cfg-step-hint" class="text-sm text-slate-300"></p>
+        <!-- Підказка (вигляд змінюється залежно від режиму) -->
+        <div id="cfg-step-hint" class="text-sm rounded-xl px-4 py-3 border transition-all"></div>
 
         <!-- Опції кроку -->
         <div id="cfg-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
@@ -228,7 +205,6 @@
           </p>
         </div>
 
-        <!-- Параметр 1: Кількість треків (Edge Cases: 1–100) -->
         <div>
           <label for="calc-tracks" class="block text-sm font-medium text-slate-200 mb-1.5">
             1. Кількість комерційних треків / релізів (1–100)
@@ -245,7 +221,6 @@
           <p id="calc-tracks-error" role="alert" class="hidden mt-2 text-xs text-red-400 font-medium"></p>
         </div>
 
-        <!-- Параметр 2: Двигун і пакет -->
         <div>
           <label for="calc-package" class="block text-sm font-medium text-slate-200 mb-1.5">
             2. Двигун та пакет войсбанку
@@ -258,7 +233,6 @@
           </select>
         </div>
 
-        <!-- Параметр 3: Додаткові опції (checkboxes) -->
         <fieldset class="space-y-2.5">
           <legend class="text-sm font-medium text-slate-200 mb-1">3. Додаткові опції</legend>
 
@@ -279,7 +253,6 @@
           </label>
         </fieldset>
 
-        <!-- Результат розрахунку -->
         <div id="calc-output-box" class="rounded-xl bg-[#0B0C10] border border-[#00F0FF]/40 p-4 space-y-2">
           <div class="flex items-baseline justify-between">
             <span class="text-xs font-mono uppercase text-slate-400">Орієнтовний бюджет (USD)</span>
@@ -300,15 +273,12 @@
     return true;
   }
 
-  // =========================================================================
-  // Рендер 5-крокового конфігуратора
-  // =========================================================================
-
   function renderStep() {
     const step = STEPS[state.currentStep];
     if (!step) return;
 
     const counterEl = document.getElementById('cfg-step-counter');
+    const modeBadge = document.getElementById('cfg-mode-badge');
     const titleEl = document.getElementById('cfg-step-title');
     const hintEl = document.getElementById('cfg-step-hint');
     const progressWrap = document.getElementById('cfg-progress-wrap');
@@ -319,7 +289,24 @@
 
     if (counterEl) counterEl.textContent = `Крок ${state.currentStep + 1} із ${STEPS.length}`;
     if (titleEl) titleEl.textContent = step.title;
-    if (hintEl) hintEl.textContent = state.beginnerMode ? step.beginnerHint : step.proHint;
+
+    if (modeBadge) {
+      if (state.beginnerMode) {
+        modeBadge.textContent = 'Простий режим';
+        modeBadge.className = 'px-2 py-0.5 rounded-md text-[11px] font-mono border bg-emerald-500/15 text-emerald-300 border-emerald-500/40';
+      } else {
+        modeBadge.textContent = 'PRO / Технічні деталі';
+        modeBadge.className = 'px-2 py-0.5 rounded-md text-[11px] font-mono border bg-[#6C00FF]/20 text-[#C4B5FD] border-[#6C00FF]/50';
+      }
+    }
+
+    if (hintEl) {
+      hintEl.textContent = state.beginnerMode ? step.beginnerHint : step.proHint;
+      hintEl.className = state.beginnerMode
+        ? 'text-sm rounded-xl px-4 py-3 border bg-emerald-500/10 border-emerald-500/30 text-emerald-100 transition-all'
+        : 'text-sm rounded-xl px-4 py-3 border bg-[#6C00FF]/10 border-[#6C00FF]/35 text-slate-200 font-mono text-xs transition-all';
+    }
+
     if (progressWrap) progressWrap.setAttribute('aria-valuenow', String(state.currentStep + 1));
     if (progressBar) progressBar.style.width = `${((state.currentStep + 1) / STEPS.length) * 100}%`;
 
@@ -333,6 +320,7 @@
       optionsEl.innerHTML = step.options
         .map((opt) => {
           const isSelected = selectedValue === opt.value;
+          const subText = state.beginnerMode ? opt.beginnerSub : opt.proSub;
           return `
             <button
               type="button"
@@ -345,7 +333,7 @@
               }"
             >
               <span class="block text-sm font-semibold">${opt.label}</span>
-              <span class="block text-xs text-slate-400 mt-0.5">${opt.sub}</span>
+              <span class="block text-xs ${state.beginnerMode ? 'text-slate-300' : 'text-[#A78BFA] font-mono'} mt-0.5">${subText}</span>
             </button>
           `;
         })
@@ -380,24 +368,39 @@
           : score >= 65 ? 'text-amber-300 border-amber-400/40 bg-amber-500/10'
           : 'text-slate-300 border-white/15 bg-white/5';
 
-        const priceText = bank.priceUsd === 0 ? 'Free' : `~$${bank.priceUsd}`;
+        const priceText = bank.priceUsd === 0 ? 'Безкоштовно ($0)' : `~$${bank.priceUsd}`;
+
+        // Контент картки реально змінюється між Beginner і Pro режимами
+        const detailsBlock = state.beginnerMode
+          ? `
+            <p class="text-xs text-slate-300 mt-1">
+              ${bank.priceUsd === 0 ? '✅ Легкий старт без оплати' : `💳 Платний голос (${priceText})`} • ${bank.commercialUse?.label || ''}
+            </p>
+          `
+          : `
+            <div class="mt-2 flex flex-wrap gap-1.5 text-[11px] font-mono text-slate-300">
+              <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10">Формат: ${bank.technical?.format || bank.engine}</span>
+              <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10">Діапазон: ${bank.technical?.range || '—'}</span>
+              <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10">Фонемайзер: ${bank.technical?.phonemizer || '—'}</span>
+              <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10">Аліаси: ${bank.technical?.aliases || '—'}</span>
+            </div>
+          `;
 
         return `
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-[#0B0C10]/80 border border-white/10">
-            <div class="flex items-center gap-3 min-w-0">
+            <div class="flex items-start gap-3 min-w-0 flex-1">
               <div class="w-12 h-14 shrink-0 rounded-lg bg-[#12141D] border border-white/10 flex items-center justify-center p-0.5 overflow-hidden">
                 <img src="${bank.avatar}" alt="${bank.name}" width="48" height="56" loading="lazy" class="w-full h-full object-contain object-top" />
               </div>
-              <div class="min-w-0">
+              <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-2 flex-wrap">
                   <span class="font-semibold text-white text-sm truncate">${bank.name}</span>
                   <span class="px-2 py-0.5 rounded-md text-xs font-mono font-bold border ${scoreColor}">
                     ${score}% збіг
                   </span>
                 </div>
-                <p class="text-xs text-slate-400 mt-0.5">
-                  ${bank.engine} • ${priceText} • ${bank.commercialUse?.label || ''}
-                </p>
+                <p class="text-xs text-slate-400 mt-0.5">${bank.engine} • ${bank.languages.join(', ')}</p>
+                ${detailsBlock}
               </div>
             </div>
 
@@ -472,10 +475,6 @@
     });
   }
 
-  // =========================================================================
-  // Калькулятор бюджету (сувора валідація Edge Cases)
-  // =========================================================================
-
   function validateTracksInput(rawValue) {
     const trimmed = String(rawValue ?? '').trim();
 
@@ -519,7 +518,6 @@
     const check = validateTracksInput(tracksInput.value);
 
     if (!check.valid) {
-      // Червона рамка Tailwind + блокування некоректного підсумку
       tracksInput.classList.remove('border-[#00F0FF]');
       tracksInput.classList.add('border-red-500', 'ring-2', 'ring-red-500/40');
       tracksInput.setAttribute('aria-invalid', 'true');
@@ -538,7 +536,6 @@
       return;
     }
 
-    // Валідний стан
     tracksInput.classList.remove('border-red-500', 'ring-2', 'ring-red-500/40');
     tracksInput.classList.add('border-[#00F0FF]');
     tracksInput.setAttribute('aria-invalid', 'false');
