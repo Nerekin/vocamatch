@@ -173,11 +173,7 @@
         "genre": "Rock/Aggressive",
         "src": "./assets/audio/Teto SV - Ragebait (Rock/Aggressive).mp3"
       },
-      {
-        "title": "Teto Territory",
-        "genre": "Rock/Pop",
-        "src": "./assets/audio/Teto SV - Teto Territory (Rock/Pop).mp3"
-      },
+      
       {
         "title": "Mesmerizer (feat. Miku)",
         "genre": "Electronic/Dance",
@@ -266,6 +262,13 @@
         "genre": "Rock/Dark Rock",
         "src": "./assets/audio/Teto UTAU - Yoshiwara Lament (Rock/Dark Rock).mp3"
       },
+
+      {
+        "title": "Teto Territory",
+        "genre": "Rock/Pop",
+        "src": "./assets/audio/Teto SV - Teto Territory (Rock/Pop).mp3"
+      },
+      
       {
         "title": "Letter to the Black World",
         "genre": "Experimental/Dark Electronic",

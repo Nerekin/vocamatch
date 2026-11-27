@@ -7,11 +7,11 @@
   audio.preload = 'none';
 
   const state = {
-    currentTrackId: null, // `${bankId}::${demoIndex}`
+    currentTrackId: null,
     currentBankId: null,
     isPlaying: false,
-    compareIds: [], // max 2 voicebanks for A/B
-    abActiveSlot: 'A', // 'A' | 'B'
+    compareIds: [],
+    abActiveSlot: 'A',
     abPlaying: false,
     abAudioA: new Audio(),
     abAudioB: new Audio()
@@ -23,8 +23,47 @@
   const getBanks = () => window.VocaMatch?.voicebanks || [];
   const findBank = (id) => getBanks().find((b) => b.id === id);
 
-  function safeSrc(src) {
-    return src ? encodeURI(src) : '';
+  // Будує варіанти URL з урахуванням реальних спецсимволів у назвах (– та ⁄)
+  function getAudioCandidates(rawSrc) {
+    if (!rawSrc) return [];
+    const prefix = './assets/audio/';
+    const fileName = rawSrc.startsWith(prefix) ? rawSrc.slice(prefix.length) : rawSrc;
+
+    const baseUnicode = fileName
+      .replace(/ - /g, ' \u2013 ')       // дефіс -> en-dash (–)
+      .replace(/\s*\/\s*/g, ' \u2044 '); // слеш -> fraction slash ( ⁄ )
+
+    const variants = [
+      baseUnicode,
+      baseUnicode.replace(/'/g, '\u2019'), // ’ (типографський апостроф)
+      baseUnicode.replace(/'/g, '\uFF07'), // ＇ (повна ширина)
+      baseUnicode.replace(/'/g, ''),       // без апострофа
+      fileName.replace(/\s*\/\s*/g, ' \u2044 '),
+      fileName.replace(/'/g, '\u2019'),
+      fileName
+    ];
+
+    const uniqueNames = [...new Set(variants)];
+    return uniqueNames.map((name) => `${prefix}${encodeURIComponent(name)}`);
+  }
+  
+  function primarySrc(rawSrc) {
+    return getAudioCandidates(rawSrc)[0] || '';
+  }
+
+  async function playWithFallback(audioEl, rawSrc) {
+    const candidates = getAudioCandidates(rawSrc);
+    for (const url of candidates) {
+      audioEl.src = url;
+      audioEl.currentTime = 0;
+      try {
+        await audioEl.play();
+        return true;
+      } catch {
+        // Пробуємо наступний варіант шляху
+      }
+    }
+    return false;
   }
 
   function updateCardVisuals() {
@@ -63,44 +102,40 @@
     updateCardVisuals();
   }
 
-  function playTrack(bankId, demoIndex = 0) {
+  async function playTrack(bankId, demoIndex = 0) {
     const bank = findBank(bankId);
     if (!bank || !Array.isArray(bank.demos) || !bank.demos[demoIndex]) return;
 
     const trackId = `${bankId}::${demoIndex}`;
     const demo = bank.demos[demoIndex];
 
-    // Якщо клікнули на той самий трек — пауза/відновлення
     if (state.currentTrackId === trackId) {
       if (state.isPlaying) {
         audio.pause();
         state.isPlaying = false;
       } else {
         stopAB();
-        audio.play().catch(() => {});
+        await audio.play().catch(() => {});
         state.isPlaying = true;
       }
       updateCardVisuals();
       return;
     }
 
-    // Новий трек: зупиняємо A/B та попередній трек
     stopAB();
     audio.pause();
-    audio.src = safeSrc(demo.src);
-    audio.currentTime = 0;
 
     state.currentTrackId = trackId;
     state.currentBankId = bankId;
     state.isPlaying = true;
+    updateCardVisuals();
 
-    audio.play().catch((err) => {
-      console.warn(`Не вдалося відтворити ${demo.src}:`, err.message);
+    const ok = await playWithFallback(audio, demo.src);
+    if (!ok) {
+      console.warn(`Не вдалося відтворити трек: ${demo.src}`);
       state.isPlaying = false;
       updateCardVisuals();
-    });
-
-    updateCardVisuals();
+    }
   }
 
   audio.addEventListener('ended', () => {
@@ -138,7 +173,6 @@
 
     if (!banks.length) return;
 
-    // Заповнюємо селекти, якщо ще порожні
     [selectA, selectB].forEach((sel, idx) => {
       if (!sel || sel.options.length > 0) return;
       banks.forEach((b) => {
@@ -161,7 +195,6 @@
 
     state.compareIds = [bankA.id, bankB.id];
 
-    // Перевірка спільної демо-фрази (edge case з UserFlows)
     const hasShared = Boolean(bankA.hasSharedDemo && bankB.hasSharedDemo);
     if (noticeBox) {
       if (!hasShared) {
@@ -173,12 +206,10 @@
       }
     }
 
-    // Оновлюємо джерела для A/B-плеєра
     stopAB();
-    state.abAudioA.src = safeSrc(bankA.demos?.[0]?.src);
-    state.abAudioB.src = safeSrc(bankB.demos?.[0]?.src);
+    state.abAudioA.src = primarySrc(bankA.demos?.[0]?.src);
+    state.abAudioB.src = primarySrc(bankB.demos?.[0]?.src);
 
-    // Оновлюємо таблицю порівняння
     if (tableBody) {
       const rows = [
         ['Двигун', bankA.engine, bankB.engine],
@@ -246,9 +277,7 @@
   function addToCompare(bankId) {
     if (!findBank(bankId)) return;
     if (!state.compareIds.includes(bankId)) {
-      if (state.compareIds.length >= 2) {
-        state.compareIds.shift();
-      }
+      if (state.compareIds.length >= 2) state.compareIds.shift();
       state.compareIds.push(bankId);
     }
 
@@ -284,9 +313,7 @@
       });
     });
 
-    if (getBanks().length > 0) {
-      renderCompareSection();
-    }
+    if (getBanks().length > 0) renderCompareSection();
   }
 
   window.VocaMatch = window.VocaMatch || {};
