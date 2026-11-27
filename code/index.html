@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VocaMatch — Підбір віртуального вокаліста за 5 кроків</title>
+  <meta name="description" content="Підбір віртуального вокаліста за 5 кроків! Порівнюйте войсбанки Vocaloid, Synthesizer V та UTAU за мовою, ліцензією та бюджетом. Запустіть конфігуратор на VocaMatch!">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="VocaMatch — Підбір віртуального вокаліста за 5 кроків">
+  <meta property="og:description" content="Єдиний агрегатор для Vocaloid, Synthesizer V та UTAU. Перевіряйте Commercial Use та тестуйте тембри до купівлі.">
+  <meta property="og:image" content="./assets/hero/hero_bg.webp">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="./assets/logo/logo.png">
+
+  <!-- Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Swiper.js & GLightbox CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/css/glightbox.min.css">
+
+  <!-- Custom Design System -->
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body class="bg-[#0B0C10] text-white pb-20 md:pb-0">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-50 glass-panel border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-4">
+      <!-- Logo -->
+      <a href="#top" class="flex items-center gap-3 shrink-0 min-h-[48px]" aria-label="VocaMatch — на початок сторінки">
+        <img src="./assets/logo/logo.png" alt="Логотип VocaMatch" width="40" height="40" class="w-10 h-10 object-contain rounded-lg">
+        <span class="font-display font-bold text-xl tracking-tight text-white">Voca<span class="text-[#00F0FF]">Match</span></span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Головна навігація" class="hidden lg:flex items-center gap-6 text-sm font-medium text-[#CBD5E1]">
+        <a href="#configurator" class="hover:text-[#00F0FF] transition-colors py-2">Конфігуратор</a>
+        <a href="#catalog" class="hover:text-[#00F0FF] transition-colors py-2">Каталог</a>
+        <a href="#engines" class="hover:text-[#00F0FF] transition-colors py-2">Двигуни</a>
+        <a href="#compare" class="hover:text-[#00F0FF] transition-colors py-2">Порівняння</a>
+        <a href="#media-hub" class="hover:text-[#00F0FF] transition-colors py-2">Медіа-хаб</a>
+        <a href="#faq" class="hover:text-[#00F0FF] transition-colors py-2">FAQ</a>
+        <a href="#contact" class="hover:text-[#00F0FF] transition-colors py-2">Контакти</a>
+      </nav>
+
+      <!-- Quick Actions -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="header-free-toggle" type="button" aria-pressed="false"
+          class="hidden sm:inline-flex items-center gap-2 px-3.5 min-h-[48px] rounded-xl border border-white/15 bg-white/5 text-xs font-semibold text-[#CBD5E1] hover:border-[#00F0FF] hover:text-[#00F0FF] transition-colors">
+          <span class="w-2 h-2 rounded-full bg-[#00F0FF]"></span>
+          Тільки Free
+        </button>
+
+        <button id="header-favorites-btn" type="button" aria-label="Показати обрані войсбанки"
+          class="relative inline-flex items-center justify-center min-w-[48px] min-h-[48px] rounded-xl border border-white/15 bg-white/5 text-[#CBD5E1] hover:border-[#FF007A] hover:text-[#FF007A] transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+          </svg>
+          <span id="favorites-count-badge" class="absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-[#FF007A] text-white text-[11px] font-mono-tech font-semibold flex items-center justify-center">0</span>
+        </button>
+
+        <!-- Mobile Burger -->
+        <button id="mobile-menu-btn" type="button" aria-label="Відкрити меню навігації" aria-expanded="false" aria-controls="mobile-menu"
+          class="lg:hidden inline-flex items-center justify-center min-w-[48px] min-h-[48px] rounded-xl border border-white/15 bg-white/5 text-white hover:border-[#00F0FF]">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav id="mobile-menu" aria-label="Мобільна навігація" class="hidden lg:hidden border-t border-white/10 bg-[#12141D] px-4 py-4">
+      <div class="flex flex-col gap-1 text-base font-medium text-[#CBD5E1]">
+        <a href="#configurator" class="mobile-nav-link px-3 py-3 rounded-lg hover:bg-white/5 hover:text-[#00F0FF]">Конфігуратор</a>
+        <a href="#catalog" class="mobile-nav-link px-3 py-3 rounded-lg hover:bg-white/5 hover:text-[#00F0FF]">Каталог войсбанків</a>
+        <a href="#engines" class="mobile-nav-link px-3 py-3 rounded-lg hover:bg-white/5 hover:text-[#00F0FF]">Двигуни</a>
+        <a href="#compare" class="mobile-nav-link px-3 py-3 rounded-lg hover:bg-white/5 hover:text-[#00F0FF]">A/B Порівняння</a>
+        <a href="#media-hub" class="mobile-nav-link px-3 py-3 rounded-lg hover:bg-white/5 hover:text-[#00F0FF]">Медіа-хаб</a>
+        <a href="#faq" class="mobile-nav-link px-3 py-3 rounded-lg hover:bg-white/5 hover:text-[#00F0FF]">FAQ та Глосарій</a>
+        <a href="#contact" class="mobile-nav-link px-3 py-3 rounded-lg hover:bg-white/5 hover:text-[#00F0FF]">Контакти</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO SECTION -->
+    <section class="hero-section min-h-[580px] lg:min-h-[660px] flex items-center border-b border-white/10">
+      <!-- Background Art (Right-aligned) -->
+      <div class="absolute inset-0 z-0 pointer-events-none">
+        <img src="./assets/hero/hero_bg.webp" alt="" width="1920" height="1080" fetchpriority="high"
+          class="w-full h-full object-cover object-right opacity-85">
+        <div class="hero-bg-overlay absolute inset-0"></div>
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 w-full">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-[#00F0FF]/30 text-xs font-mono-tech text-[#00F0FF] mb-6">
+            <span class="w-2 h-2 rounded-full bg-[#00F0FF] animate-pulse"></span>
+            Vocaloid · Synthesizer V · UTAU / OpenUTAU
+          </div>
+
+          <h1 class="font-display font-bold text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.12] tracking-tight text-white mb-6">
+            Точний підбір войсбанків під ваш двигун, бюджет і ліцензію
+          </h1>
+
+          <p class="text-base sm:text-lg text-[#CBD5E1] leading-relaxed mb-8 max-w-xl">
+            Єдиний агрегатор для Vocaloid, Synthesizer V та UTAU. Порівнюйте характеристики, перевіряйте Commercial Use та тестуйте тембри до купівлі чи завантаження.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4 mb-10">
+            <a href="#configurator" class="btn-primary inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-base">
+              Запустити конфігуратор
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+              </svg>
+            </a>
+            <button type="button" data-jump-filter="Free" class="btn-secondary inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-base">
+              Дивитись Free-банки
+            </button>
+          </div>
+
+          <!-- Compact Metrics -->
+          <div class="grid grid-cols-3 gap-4 max-w-md pt-6 border-t border-white/10">
+            <div>
+              <div class="font-mono-tech font-semibold text-2xl text-white">7</div>
+              <div class="text-xs text-[#94A3B8]">Войсбанків у базі</div>
+            </div>
+            <div>
+              <div class="font-mono-tech font-semibold text-2xl text-[#00F0FF]">23</div>
+              <div class="text-xs text-[#94A3B8]">Аудіо-прев'ю</div>
+            </div>
+            <div>
+              <div class="font-mono-tech font-semibold text-2xl text-[#FF007A]">100%</div>
+              <div class="text-xs text-[#94A3B8]">Прозорі ліцензії</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT US & ADVANTAGES -->
+    <section id="about" class="py-16 md:py-24 border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 items-start mb-14">
+          <div class="lg:col-span-5">
+            <span class="text-xs font-mono-tech uppercase tracking-widest text-[#00F0FF]">Про платформу</span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2">
+              Чому ми створили VocaMatch
+            </h2>
+          </div>
+          <div class="lg:col-span-7 space-y-4 text-[#CBD5E1] leading-relaxed">
+            <p>
+              Створення треку нерідко зупиняється на пошуку вокалу. Ви витрачаєте години на розбірки з ліцензіями, переймаєтеся ризиком купити «не той» войсбанк або губитеся серед десятків сумісних двигунів від Vocaloid до Synthesizer V.
+            </p>
+            <p>
+              Ми створили <strong class="text-white">VocaMatch</strong>, щоб вирішити ці проблеми за 5 простих кроків. Більше жодних «котів у мішку»: слухайте реальні демо в різних жанрах, перевіряйте статус <span class="text-[#00F0FF] font-mono-tech">Commercial Use</span> та знаходьте безкоштовні альтернативи без зайвого технічного жаргону.
+            </p>
+          </div>
+        </div>
+
+        <!-- 4 Advantage Cards -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <article class="glass-panel rounded-2xl p-6">
+            <img src="./assets/icons/PreviewAudio.svg" alt="" width="44" height="44" loading="lazy" class="w-11 h-11 mb-4">
+            <h3 class="font-display font-bold text-lg text-white mb-2">Миттєве аудіо-прев'ю</h3>
+            <p class="text-sm text-[#CBD5E1]">Слухайте 23 реальних треки у різних жанрах прямо в картці без переходу на сторонні сайти.</p>
+          </article>
+
+          <article class="glass-panel rounded-2xl p-6">
+            <img src="./assets/icons/CommercialUse.svg" alt="" width="44" height="44" loading="lazy" class="w-11 h-11 mb-4">
+            <h3 class="font-display font-bold text-lg text-white mb-2">Прозорий Commercial Use</h3>
+            <p class="text-sm text-[#CBD5E1]">Світлофор ліцензій та чітке розділення Free / Paid відкриті одразу — без дрібного шрифту.</p>
+          </article>
+
+          <article class="glass-panel rounded-2xl p-6">
+            <img src="./assets/icons/SmartConfigurator.svg" alt="" width="44" height="44" loading="lazy" class="w-11 h-11 mb-4">
+            <h3 class="font-display font-bold text-lg text-white mb-2">Синхронне A/B-порівняння</h3>
+            <p class="text-sm text-[#CBD5E1]">Перемикайтеся між двома вокалістами на льоту та оцінюйте тембр для свого треку.</p>
+          </article>
+
+          <article class="glass-panel rounded-2xl p-6">
+            <img src="./assets/icons/VocalFilters.svg" alt="" width="44" height="44" loading="lazy" class="w-11 h-11 mb-4">
+            <h3 class="font-display font-bold text-lg text-white mb-2">Підтримка спільноти</h3>
+            <p class="text-sm text-[#CBD5E1]">Режим для початківців, глосарій термінів та відкрита форма запиту нових войсбанків.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5-STEP CONFIGURATOR + BUDGET CALCULATOR -->
+    <section id="configurator" class="py-16 md:py-24 border-b border-white/10 bg-[#0E1017]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs font-mono-tech uppercase tracking-widest text-[#FF007A]">Розумний підбір</span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2">
+              5-кроковий конфігуратор вокаліста
+            </h2>
+          </div>
+
+          <label class="inline-flex items-center gap-3 cursor-pointer select-none px-4 min-h-[48px] rounded-xl glass-panel">
+            <input id="beginner-mode-toggle" type="checkbox" class="w-5 h-5 accent-[#00F0FF] rounded">
+            <span class="text-sm font-medium text-[#CBD5E1]">Режим для початківців</span>
+          </label>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <!-- Configurator Wizard -->
+          <div id="configurator-app" class="lg:col-span-7 glass-panel rounded-2xl p-6 sm:p-8">
+            <div class="flex items-center justify-between text-xs font-mono-tech text-[#94A3B8] mb-2">
+              <span id="config-step-label">Крок 1 із 5</span>
+              <span id="config-percent-label">20%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden mb-6">
+              <div id="config-progress-bar" class="h-full bg-gradient-to-r from-[#FF007A] to-[#00F0FF] transition-all duration-300" style="width: 20%;"></div>
+            </div>
+
+            <!-- Dynamic Step Container (populated by configurator.js) -->
+            <div id="config-step-container" class="min-h-[220px]"></div>
+
+            <!-- Navigation Buttons -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mt-8 pt-6 border-t border-white/10">
+              <div class="flex gap-3">
+                <button id="config-prev-btn" type="button" class="btn-secondary px-5 rounded-xl text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed">
+                  Назад
+                </button>
+                <button id="config-reset-btn" type="button" class="btn-secondary px-4 rounded-xl text-sm text-[#94A3B8]">
+                  Скинути
+                </button>
+              </div>
+              <button id="config-next-btn" type="button" class="btn-primary px-6 rounded-xl text-sm font-semibold">
+                Далі
+              </button>
+            </div>
+
+            <!-- Top Results Container -->
+            <div id="config-results" class="hidden mt-8 pt-6 border-t border-white/10"></div>
+          </div>
+
+          <!-- Budget Calculator (Edge-case protected) -->
+          <div id="budget-calculator" class="lg:col-span-5 glass-panel rounded-2xl p-6 sm:p-8 border border-[#00F0FF]/20">
+            <div class="flex items-center gap-3 mb-4">
+              <img src="./assets/icons/SynthesizerEngine.svg" alt="" width="36" height="36" loading="lazy" class="w-9 h-9">
+              <div>
+                <h3 class="font-display font-bold text-xl text-white">Калькулятор бюджету</h3>
+                <p class="text-xs text-[#94A3B8]">Орієнтовна вартість старту проєкту</p>
+              </div>
+            </div>
+
+            <div class="space-y-5">
+              <!-- Param 1: Tracks count -->
+              <div>
+                <label for="calc-tracks" class="block text-sm font-medium text-[#CBD5E1] mb-1.5">
+                  Кількість комерційних релізів (1–100)
+                </label>
+                <input id="calc-tracks" type="number" min="1" max="100" step="1" value="3"
+                  class="w-full min-h-[48px] px-4 rounded-xl bg-[#0B0C10] border border-[#00F0FF]/40 text-white font-mono-tech focus:outline-none">
+                <p id="calc-tracks-error" role="alert" class="hidden mt-1.5 text-xs text-red-400"></p>
+              </div>
+
+              <!-- Param 2: Engine + Voicebank Bundle -->
+              <div>
+                <label for="calc-bundle" class="block text-sm font-medium text-[#CBD5E1] mb-1.5">
+                  Двигун + Войсбанк
+                </label>
+                <select id="calc-bundle"
+                  class="w-full min-h-[48px] px-4 rounded-xl bg-[#0B0C10] border border-white/15 text-white text-sm focus:border-[#00F0FF] focus:outline-none">
+                  <option value="0">OpenUTAU + Kasane Teto / Adachi Rei ($0)</option>
+                  <option value="0">Synthesizer V Basic + Eleanor Forte Lite ($0)</option>
+                  <option value="160">Hatsune Miku V4X Bundle + Piapro Studio ($160)</option>
+                  <option value="178" selected>Synthesizer V Pro + Kasane Teto AI ($178)</option>
+                  <option value="225">VOCALOID6 + GUMI AI Megpoid ($225)</option>
+                </select>
+              </div>
+
+              <!-- Param 3: Add-on Checkboxes -->
+              <fieldset class="space-y-2.5">
+                <legend class="text-sm font-medium text-[#CBD5E1] mb-1">Додаткові опції</legend>
+                <label class="flex items-start gap-3 p-3 rounded-xl bg-white/5 border border-white/10 cursor-pointer">
+                  <input id="calc-opt-karent" type="checkbox" value="40" class="mt-0.5 w-5 h-5 accent-[#FF007A]">
+                  <span class="text-sm text-[#CBD5E1]">Дистрибуція / комерційна ліцензія KARENT <span class="font-mono-tech text-[#00F0FF]">+$40</span></span>
+                </label>
+                <label class="flex items-start gap-3 p-3 rounded-xl bg-white/5 border border-white/10 cursor-pointer">
+                  <input id="calc-opt-extra-vb" type="checkbox" value="89" class="mt-0.5 w-5 h-5 accent-[#FF007A]">
+                  <span class="text-sm text-[#CBD5E1]">Додатковий войсбанк для дуету <span class="font-mono-tech text-[#00F0FF]">+$89</span></span>
+                </label>
+              </fieldset>
+
+              <!-- Result Display -->
+              <div class="p-4 rounded-xl bg-[#0B0C10] border border-white/10 space-y-2">
+                <div class="flex items-center justify-between text-sm text-[#94A3B8]">
+                  <span>Загальний бюджет:</span>
+                  <span id="calc-total-usd" class="font-mono-tech font-bold text-2xl text-[#00F0FF]">$178</span>
+                </div>
+                <div class="flex items-center justify-between text-xs text-[#94A3B8]">
+                  <span>Орієнтовно в гривнях (НБУ):</span>
+                  <span id="calc-total-uah" class="font-mono-tech text-white">~7 387 ₴</span>
+                </div>
+                <div class="flex items-center justify-between text-xs text-[#94A3B8] pt-2 border-t border-white/10">
+                  <span>Собівартість на 1 трек:</span>
+                  <span id="calc-per-track" class="font-mono-tech text-[#FF007A]">$59.33 / трек</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATALOG SECTION (Swiper + GLightbox) -->
+    <section id="catalog" class="py-16 md:py-24 border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-mono-tech uppercase tracking-widest text-[#00F0FF]">База вокалістів</span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2">
+              Каталог войсбанків та аудіо-демо
+            </h2>
+          </div>
+          <p class="text-sm text-[#94A3B8] max-w-md">
+            Натисніть на аватар для перегляду в арт-галереї або оберіть демо-трек для миттєвого прослуховування.
+          </p>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div id="catalog-filters" role="tablist" aria-label="Фільтри каталогу войсбанків" class="flex flex-wrap gap-2.5 mb-8">
+          <button type="button" role="tab" aria-selected="true" data-filter="all"
+            class="filter-tab min-h-[48px] px-4 rounded-xl text-sm font-semibold bg-[#FF007A] text-white transition-colors">
+            Усі (7)
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="Free"
+            class="filter-tab min-h-[48px] px-4 rounded-xl text-sm font-semibold bg-white/5 border border-white/10 text-[#CBD5E1] hover:border-[#00F0FF]">
+            Безкоштовні (Free)
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="Vocaloid"
+            class="filter-tab min-h-[48px] px-4 rounded-xl text-sm font-semibold bg-white/5 border border-white/10 text-[#CBD5E1] hover:border-[#FF007A]">
+            Vocaloid
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="Synthesizer V"
+            class="filter-tab min-h-[48px] px-4 rounded-xl text-sm font-semibold bg-white/5 border border-white/10 text-[#CBD5E1] hover:border-[#00F0FF]">
+            Synthesizer V
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="UTAU / OpenUTAU"
+            class="filter-tab min-h-[48px] px-4 rounded-xl text-sm font-semibold bg-white/5 border border-white/10 text-[#CBD5E1] hover:border-[#6C00FF]">
+            UTAU / OpenUTAU
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="ukrainian"
+            class="filter-tab min-h-[48px] px-4 rounded-xl text-sm font-semibold bg-white/5 border border-white/10 text-[#CBD5E1] hover:border-[#00F0FF]">
+            Україномовні 🇺🇦
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="favorites"
+            class="filter-tab min-h-[48px] px-4 rounded-xl text-sm font-semibold bg-white/5 border border-white/10 text-[#CBD5E1] hover:border-[#FF007A]">
+            Обране
+          </button>
+        </div>
+
+        <!-- Swiper Carousel -->
+        <div id="catalog-swiper-wrapper" class="relative">
+          <div id="catalog-swiper" class="swiper pb-14">
+            <div id="catalog-slides" class="swiper-wrapper">
+              <!-- Populated by catalog.js -->
+            </div>
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-prev" aria-label="Попередній войсбанк"></div>
+            <div class="swiper-button-next" aria-label="Наступний войсбанк"></div>
+          </div>
+        </div>
+
+        <!-- Empty State (e.g. Ukrainian / empty Favorites) -->
+        <div id="catalog-empty-state" class="hidden glass-panel rounded-2xl p-8 sm:p-12 text-center max-w-2xl mx-auto">
+          <h3 id="empty-state-title" class="font-display font-bold text-2xl text-white mb-3">
+            Україномовні войсбанки зараз проходять модерацію
+          </h3>
+          <p id="empty-state-text" class="text-[#CBD5E1] mb-6">
+            Знаєте крутий український UTAU чи OpenUTAU войсбанк? Запропонуйте його через форму зворотного зв'язку, і ми додамо його в каталог.
+          </p>
+          <div class="flex flex-wrap justify-center gap-3">
+            <a href="#contact" class="btn-primary inline-flex items-center px-6 rounded-xl font-semibold text-sm">
+              Запропонувати войсбанк
+            </a>
+            <button type="button" data-jump-filter="all" class="btn-secondary inline-flex items-center px-6 rounded-xl font-semibold text-sm">
+              Показати всі банки
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A/B COMPARISON SECTION -->
+    <section id="compare" class="py-16 md:py-24 border-b border-white/10 bg-[#0E1017]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8">
+          <span class="text-xs font-mono-tech uppercase tracking-widest text-[#FF007A]">Живе тестування</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2">
+            Синхронне A/B-порівняння тембрів
+          </h2>
+          <p class="text-sm text-[#CBD5E1] mt-2 max-w-2xl">
+            Оберіть двох вокалістів, запустіть відтворення та перемикайтеся між слотами <strong class="text-[#00F0FF]">A</strong> і <strong class="text-[#FF007A]">B</strong> зі збереженням таймкоду.
+          </p>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-6 sm:p-8">
+          <div class="grid md:grid-cols-2 gap-6 mb-6">
+            <!-- Slot A -->
+            <div class="p-5 rounded-xl bg-[#0B0C10] border border-[#00F0FF]/35">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-md bg-[#00F0FF]/15 text-[#00F0FF] font-mono-tech text-xs font-bold">СЛОТ A</span>
+                <span id="compare-engine-a" class="text-xs font-mono-tech text-[#94A3B8]">—</span>
+              </div>
+              <label for="compare-select-a" class="sr-only">Оберіть войсбанк для слоту A</label>
+              <select id="compare-select-a" class="w-full min-h-[48px] px-3.5 rounded-xl bg-[#12141D] border border-white/15 text-white text-sm mb-3"></select>
+              <div id="compare-meta-a" class="text-xs text-[#CBD5E1] space-y-1"></div>
+            </div>
+
+            <!-- Slot B -->
+            <div class="p-5 rounded-xl bg-[#0B0C10] border border-[#FF007A]/35">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-md bg-[#FF007A]/15 text-[#FF007A] font-mono-tech text-xs font-bold">СЛОТ B</span>
+                <span id="compare-engine-b" class="text-xs font-mono-tech text-[#94A3B8]">—</span>
+              </div>
+              <label for="compare-select-b" class="sr-only">Оберіть войсбанк для слоту B</label>
+              <select id="compare-select-b" class="w-full min-h-[48px] px-3.5 rounded-xl bg-[#12141D] border border-white/15 text-white text-sm mb-3"></select>
+              <div id="compare-meta-b" class="text-xs text-[#CBD5E1] space-y-1"></div>
+            </div>
+          </div>
+
+          <!-- A/B Playback Controls -->
+          <div class="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-xl bg-[#0B0C10] border border-white/10">
+            <button id="compare-play-btn" type="button" class="btn-primary px-6 rounded-xl text-sm font-semibold shrink-0 w-full sm:w-auto">
+              ▶ Запустити A/B
+            </button>
+
+            <div class="inline-flex rounded-xl bg-[#12141D] p-1 border border-white/10 shrink-0">
+              <button id="compare-switch-a" type="button" class="min-w-[64px] min-h-[44px] px-4 rounded-lg text-sm font-mono-tech font-bold bg-[#00F0FF] text-[#0B0C10]">
+                A
+              </button>
+              <button id="compare-switch-b" type="button" class="min-w-[64px] min-h-[44px] px-4 rounded-lg text-sm font-mono-tech font-bold text-[#CBD5E1]">
+                B
+              </button>
+            </div>
+
+            <div class="flex-1 w-full flex items-center gap-3">
+              <label for="compare-seek" class="sr-only">Позиція відтворення A/B</label>
+              <input id="compare-seek" type="range" min="0" max="100" value="0" class="audio-seek w-full">
+              <span id="compare-time" class="font-mono-tech text-xs text-[#94A3B8] shrink-0">0:00</span>
+            </div>
+          </div>
+          <p id="compare-status-note" class="mt-3 text-xs text-[#94A3B8]"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENGINES OVERVIEW & CROSS-ENGINE BLOCK -->
+    <section id="engines" class="py-16 md:py-24 border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <span class="text-xs font-mono-tech uppercase tracking-widest text-[#00F0FF]">Екосистеми синтезу</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2">
+            Огляд вокальних двигунів
+          </h2>
+        </div>
+
+        <!-- 3 Engine Cards -->
+        <div class="grid md:grid-cols-3 gap-6 mb-12">
+          <article class="glass-panel rounded-2xl p-6 border-t-2 border-t-[#FF007A] flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-display font-bold text-2xl text-white">Vocaloid</h3>
+                <span class="px-2.5 py-1 rounded-full bg-[#FF007A]/15 text-[#FF007A] font-mono-tech text-xs">3 банки</span>
+              </div>
+              <p class="text-sm text-[#CBD5E1] mb-4">
+                Класика цифрового вокалу від Yamaha та Crypton. Ідеально для J-Pop, року та культових електронних треків із впізнаваним синтетичним тембром.
+              </p>
+            </div>
+            <button type="button" data-engine-jump="Vocaloid" class="btn-secondary w-full rounded-xl text-sm font-semibold">
+              Показати банки Vocaloid
+            </button>
+          </article>
+
+          <article class="glass-panel rounded-2xl p-6 border-t-2 border-t-[#00F0FF] flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-display font-bold text-2xl text-white">Synthesizer V</h3>
+                <span class="px-2.5 py-1 rounded-full bg-[#00F0FF]/15 text-[#00F0FF] font-mono-tech text-xs">2 банки</span>
+              </div>
+              <p class="text-sm text-[#CBD5E1] mb-4">
+                Нейромережевий синтез із максимальною природністю дихання, багатомовним cross-lingual співом та глибокими Vocal Modes.
+              </p>
+            </div>
+            <button type="button" data-engine-jump="Synthesizer V" class="btn-secondary w-full rounded-xl text-sm font-semibold">
+              Показати банки Synthesizer V
+            </button>
+          </article>
+
+          <article class="glass-panel rounded-2xl p-6 border-t-2 border-t-[#6C00FF] flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-display font-bold text-2xl text-white">UTAU / OpenUTAU</h3>
+                <span class="px-2.5 py-1 rounded-full bg-[#6C00FF]/25 text-[#C4B5FD] font-mono-tech text-xs">2 банки</span>
+              </div>
+              <p class="text-sm text-[#CBD5E1] mb-4">
+                Повністю безкоштовна open-source екосистема з тисячами спільнотних банків. Найкращий старт без бюджету та простір для експериментів.
+              </p>
+            </div>
+            <button type="button" data-engine-jump="UTAU / OpenUTAU" class="btn-secondary w-full rounded-xl text-sm font-semibold">
+              Показати банки UTAU
+            </button>
+          </article>
+        </div>
+
+        <!-- Comparison Mini-Table with Tooltips -->
+        <div class="glass-panel rounded-2xl p-6 mb-12 overflow-x-auto">
+          <h3 class="font-display font-bold text-xl text-white mb-4">Що важливо знати перед вибором</h3>
+          <table class="w-full text-left border-collapse min-w-[640px] text-sm">
+            <thead>
+              <tr class="border-b border-white/10 text-[#94A3B8] font-mono-tech text-xs uppercase">
+                <th class="py-3 pr-4">Критерій</th>
+                <th class="py-3 px-4 text-[#FF007A]">Vocaloid</th>
+                <th class="py-3 px-4 text-[#00F0FF]">Synthesizer V</th>
+                <th class="py-3 pl-4 text-[#C4B5FD]">UTAU / OpenUTAU</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/5 text-[#CBD5E1]">
+              <tr>
+                <td class="py-3.5 pr-4 font-medium text-white">Ціна входу</td>
+                <td class="py-3.5 px-4 font-mono-tech">від $90–$160</td>
+                <td class="py-3.5 px-4 font-mono-tech">$0 (Basic) / $89+ (Pro)</td>
+                <td class="py-3.5 pl-4 font-mono-tech text-[#10B981]">$0 (Повністю Free)</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 pr-4 font-medium text-white">
+                  Природність і
+                  <span class="term-tooltip ml-1" tabindex="0">
+                    <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-white/10 text-[#00F0FF] text-xs font-bold">?</span>
+                    <span class="tooltip-box">Vocal Modes — готові пресети подачі голосу (Power, Soft, Joyful), які змінюють тембр без ручного тюнінгу.</span>
+                  </span>
+                  Vocal Modes
+                </td>
+                <td class="py-3.5 px-4">Стилізована, E.V.E.C. / V6 AI</td>
+                <td class="py-3.5 px-4">Найвища, гнучкі Vocal Modes</td>
+                <td class="py-3.5 pl-4">Залежить від банку й ресемплера</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 pr-4 font-medium text-white">
+                  Фонетика (
+                  <span class="term-tooltip" tabindex="0">
+                    <span class="underline decoration-dotted text-[#00F0FF]">X-SAMPA</span>
+                    <span class="tooltip-box">X-SAMPA — ASCII-система запису фонем, що дозволяє точно керувати вимовою кожного звуку у вокальному редакторі.</span>
+                  </span>
+                  /
+                  <span class="term-tooltip" tabindex="0">
+                    <span class="underline decoration-dotted text-[#00F0FF]">Cross-lingual</span>
+                    <span class="tooltip-box">Cross-lingual — технологія AI-синтезу, яка дозволяє японському войсбанку співати англійською чи іншою мовою.</span>
+                  </span>
+                  )
+                </td>
+                <td class="py-3.5 px-4">X-SAMPA, V6 Multilingual</td>
+                <td class="py-3.5 px-4">Cross-lingual AI (Pro)</td>
+                <td class="py-3.5 pl-4">CV / VCV / VCCV, кастомні фонемайзери</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 pr-4 font-medium text-white">Для кого підходить</td>
+                <td class="py-3.5 px-4">Фанати класичного звучання, поп/рок</td>
+                <td class="py-3.5 px-4">Продюсери, бітмейкери, комерція</td>
+                <td class="py-3.5 pl-4">Початківці, хобі-кавери, експерименти</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- One Character, Multiple Engines -->
+        <div class="glass-panel rounded-2xl p-6 sm:p-8 border border-[#6C00FF]/30">
+          <h3 class="font-display font-bold text-xl text-white mb-2">Один персонаж — кілька двигунів</h3>
+          <p class="text-sm text-[#CBD5E1] mb-6">
+            Культові персонажі часто мігрують між платформами. У VocaMatch ви одразу бачите, на яких двигунах доступний голос:
+          </p>
+          <div class="grid md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-[#0B0C10] border border-white/10">
+              <div class="font-display font-bold text-white mb-1">Kasane Teto</div>
+              <div class="text-xs font-mono-tech text-[#C4B5FD] mb-2">UTAU (Free) → Synthesizer V AI ($89)</div>
+              <p class="text-xs text-[#94A3B8]">Порівняйте обидві версії прямо в нашому A/B плеєрі вище.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#0B0C10] border border-white/10">
+              <div class="font-display font-bold text-white mb-1">GUMI (Megpoid)</div>
+              <div class="text-xs font-mono-tech text-[#FF007A] mb-2">VOCALOID6 AI ↔ Synthesizer V</div>
+              <p class="text-xs text-[#94A3B8]">Один із небагатьох голосів із офіційним випуском на обох флагманах.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#0B0C10] border border-white/10">
+              <div class="font-display font-bold text-white mb-1">Hatsune Miku</div>
+              <div class="text-xs font-mono-tech text-[#00F0FF] mb-2">Vocaloid V4X → Piapro Studio NT</div>
+              <p class="text-xs text-[#94A3B8]">Працює як у класичному Vocaloid, так і у власному редакторі Crypton.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEDIA HUB (Responsive Iframes + NBU Widget) -->
+    <section id="media-hub" class="py-16 md:py-24 border-b border-white/10 bg-[#0E1017]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <span class="text-xs font-mono-tech uppercase tracking-widest text-[#FF007A]">Медіа-хаб та аналітика</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2">
+            Демо синтезу, локація ком'юніті та курс валют
+          </h2>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6 items-start">
+          <!-- YouTube Video -->
+          <div class="lg:col-span-6 glass-panel rounded-2xl p-4 sm:p-5">
+            <h3 class="font-display font-bold text-lg text-white mb-3">Огляд можливостей Synthesizer V Studio</h3>
+            <div class="aspect-video w-full overflow-hidden rounded-xl bg-[#0B0C10]">
+              <iframe
+                src="https://www.youtube.com/embed/2yS4rL1d-0A"
+                title="Демонстрація синтезу вокалу Synthesizer V"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+                class="w-full h-full border-0">
+              </iframe>
+            </div>
+          </div>
+
+          <!-- Google Maps -->
+          <div class="lg:col-span-6 glass-panel rounded-2xl p-4 sm:p-5">
+            <h3 class="font-display font-bold text-lg text-white mb-3">Музичний хаб спільноти (Київ)</h3>
+            <div class="aspect-video w-full overflow-hidden rounded-xl bg-[#0B0C10]">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2540.511284247395!2d30.5210567768879!3d50.45019938738081!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40d4ce50f8b6e3c3%3A0xb528dc4d6dadc4f8!2z0JzQsNC50LTQsNC9INCd0LXQt9Cw0LvQtdC20L3QvtGB0YLRliwg0JrQuNGX0LI!5e0!3m2!1suk!2sua!4v1700000000000!5m2!1suk!2sua"
+                title="Карта музичного хабу VocaMatch у Києві"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                class="w-full h-full border-0">
+              </iframe>
+            </div>
+          </div>
+
+          <!-- Dynamic NBU Currency Widget -->
+          <div id="nbu-widget" class="lg:col-span-12 glass-panel rounded-2xl p-6 border border-[#00F0FF]/25">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#10B981]"></span>
+                  <h3 class="font-display font-bold text-lg text-white">Актуальний курс НБУ для купівлі войсбанків</h3>
+                </div>
+                <p id="nbu-updated-date" class="text-xs text-[#94A3B8] mt-1">Завантаження даних із API Національного банку України...</p>
+              </div>
+              <div class="flex flex-wrap gap-4">
+                <div class="px-4 py-3 rounded-xl bg-[#0B0C10] border border-white/10">
+                  <div class="text-xs text-[#94A3B8]">1 USD → UAH</div>
+                  <div id="nbu-usd-rate" class="font-mono-tech font-bold text-xl text-[#00F0FF]">41.50 ₴</div>
+                </div>
+                <div class="px-4 py-3 rounded-xl bg-[#0B0C10] border border-white/10">
+                  <div class="text-xs text-[#94A3B8]">100 JPY → UAH</div>
+                  <div id="nbu-jpy-rate" class="font-mono-tech font-bold text-xl text-[#FF007A]">27.40 ₴</div>
+                </div>
+                <div class="px-4 py-3 rounded-xl bg-[#0B0C10] border border-white/10">
+                  <div class="text-xs text-[#94A3B8]">Kasane Teto AI ($89)</div>
+                  <div id="nbu-teto-uah" class="font-mono-tech font-bold text-xl text-white">~3 694 ₴</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ & GLOSSARY -->
+    <section id="faq" class="py-16 md:py-24 border-b border-white/10">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <span class="text-xs font-mono-tech uppercase tracking-widest text-[#00F0FF]">База знань</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2">
+            FAQ та Глосарій термінів
+          </h2>
+        </div>
+
+        <div class="space-y-3">
+          <details class="glass-panel rounded-2xl p-5 group">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-display font-bold text-lg text-white min-h-[48px]">
+              Чим відрізняється Personal Use від Commercial Use?
+              <svg class="faq-chevron w-5 h-5 text-[#00F0FF] shrink-0 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </summary>
+            <p class="mt-3 text-sm text-[#CBD5E1] leading-relaxed">
+              <strong>Personal Use</strong> дозволяє публікувати кавери, демо та некомерційні треки без прямої монетизації (наприклад, для Lite-версій типу Eleanor Forte Lite). <strong>Commercial Use</strong> дає право продавати біти, випускати релізи на Spotify / Apple Music та отримувати роялті.
+            </p>
+          </details>
+
+          <details class="glass-panel rounded-2xl p-5 group">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-display font-bold text-lg text-white min-h-[48px]">
+              Що таке Piapro Character License (PCL)?
+              <svg class="faq-chevron w-5 h-5 text-[#00F0FF] shrink-0 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </summary>
+            <p class="mt-3 text-sm text-[#CBD5E1] leading-relaxed">
+              Це офіційна ліцензія Crypton Future Media (Hatsune Miku, Kagamine Rin &amp; Len), яка дозволяє вільно створювати некомерційний фанатський контент. Для комерційного використання імені чи візуального образу персонажа потрібен реліз через лейбл KARENT або окреме погодження.
+            </p>
+          </details>
+
+          <details class="glass-panel rounded-2xl p-5 group">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-display font-bold text-lg text-white min-h-[48px]">
+              Що означають X-SAMPA, Cross-lingual та Vocal Modes?
+              <svg class="faq-chevron w-5 h-5 text-[#00F0FF] shrink-0 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </summary>
+            <p class="mt-3 text-sm text-[#CBD5E1] leading-relaxed">
+              <strong>X-SAMPA</strong> — фонетична транскрипція для тонкого налаштування вимови. <strong>Cross-lingual</strong> — AI-функція (наприклад, у Synthesizer V Pro), що дозволяє японському банку співати англійською. <strong>Vocal Modes</strong> — перемикачі емоційного забарвлення голосу (Power, Sweet, Dark, Whisper).
+            </p>
+          </details>
+
+          <details class="glass-panel rounded-2xl p-5 group">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-display font-bold text-lg text-white min-h-[48px]">
+              Чи можна почати безкоштовно на Windows / macOS?
+              <svg class="faq-chevron w-5 h-5 text-[#00F0FF] shrink-0 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </summary>
+            <p class="mt-3 text-sm text-[#CBD5E1] leading-relaxed">
+              Так! У нашому каталозі є 3 повністю безкоштовні банки: <strong>Kasane Teto (UTAU)</strong> та <strong>Adachi Rei</strong> для безкоштовного редактора OpenUTAU, а також <strong>Eleanor Forte Lite</strong> для Synthesizer V Studio Basic.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEEDBACK & VOICEBANK REQUEST FORM (US-12) -->
+    <section id="contact" class="py-16 md:py-24 bg-[#0E1017]">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <span class="text-xs font-mono-tech uppercase tracking-widest text-[#FF007A]">Зворотний зв'язок</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2">
+            Запропонувати войсбанк або поставити питання
+          </h2>
+          <p class="text-sm text-[#CBD5E1] mt-2">
+            Не знайшли потрібний тембр або україномовний UTAU-банк? Заповніть форму — ми перевіримо ліцензію й додамо його в каталог.
+          </p>
+        </div>
+
+        <form id="feedback-form" novalidate class="glass-panel rounded-2xl p-6 sm:p-8 space-y-5">
+          <!-- Honeypot -->
+          <div class="hidden" aria-hidden="true">
+            <label for="fb-website">Website</label>
+            <input id="fb-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="fb-name" class="block text-sm font-medium text-[#CBD5E1] mb-1.5">Ваше ім'я *</label>
+              <input id="fb-name" name="name" type="text" required placeholder="Олександр"
+                class="w-full min-h-[48px] px-4 rounded-xl bg-[#0B0C10] border border-white/15 text-white placeholder-[#64748B] focus:border-[#00F0FF] focus:outline-none">
+              <p id="fb-name-error" role="alert" class="hidden mt-1.5 text-xs text-red-400"></p>
+            </div>
+
+            <div>
+              <label for="fb-phone" class="block text-sm font-medium text-[#CBD5E1] mb-1.5">Телефон (+380) *</label>
+              <input id="fb-phone" name="phone" type="tel" required placeholder="+380 (67) 123-45-67"
+                class="w-full min-h-[48px] px-4 rounded-xl bg-[#0B0C10] border border-white/15 text-white font-mono-tech placeholder-[#64748B] focus:border-[#00F0FF] focus:outline-none">
+              <p id="fb-phone-error" role="alert" class="hidden mt-1.5 text-xs text-red-400"></p>
+            </div>
+          </div>
+
+          <div>
+            <label for="fb-email" class="block text-sm font-medium text-[#CBD5E1] mb-1.5">Email *</label>
+            <input id="fb-email" name="email" type="email" required placeholder="producer@vocamatch.ua"
+              class="w-full min-h-[48px] px-4 rounded-xl bg-[#0B0C10] border border-white/15 text-white placeholder-[#64748B] focus:border-[#00F0FF] focus:outline-none">
+            <p id="fb-email-error" role="alert" class="hidden mt-1.5 text-xs text-red-400"></p>
+          </div>
+
+          <div>
+            <label for="fb-request" class="block text-sm font-medium text-[#CBD5E1] mb-1.5">Який войсбанк, мову або жанр додати? *</label>
+            <textarea id="fb-request" name="request" rows="4" required placeholder="Наприклад: україномовний UTAU-банк для рок-балад або додавання CeVIO AI..."
+              class="w-full p-4 rounded-xl bg-[#0B0C10] border border-white/15 text-white placeholder-[#64748B] focus:border-[#00F0FF] focus:outline-none"></textarea>
+            <p id="fb-request-error" role="alert" class="hidden mt-1.5 text-xs text-red-400"></p>
+          </div>
+
+          <div>
+            <label class="flex items-start gap-3 cursor-pointer">
+              <input id="fb-consent" type="checkbox" required class="mt-1 w-5 h-5 accent-[#FF007A]">
+              <span class="text-xs text-[#CBD5E1] leading-relaxed">
+                Я погоджуюся на обробку вказаних контактних даних для отримання відповіді щодо мого запиту.
+              </span>
+            </label>
+            <p id="fb-consent-error" role="alert" class="hidden mt-1.5 text-xs text-red-400"></p>
+          </div>
+
+          <button type="submit" class="btn-primary w-full rounded-xl font-semibold text-base">
+            Надіслати запит
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 bg-[#0B0C10] py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-white/10">
+        <div class="flex items-center gap-3">
+          <img src="./assets/logo/logo.png" alt="VocaMatch" width="36" height="36" loading="lazy" class="w-9 h-9 object-contain rounded-lg">
+          <div>
+            <div class="font-display font-bold text-lg text-white">Voca<span class="text-[#00F0FF]">Match</span></div>
+            <div class="text-xs text-[#94A3B8]">Навігатор у світі віртуального вокалу</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-5 text-sm text-[#CBD5E1]">
+          <a href="#configurator" class="hover:text-[#00F0FF]">Конфігуратор</a>
+          <a href="#catalog" class="hover:text-[#00F0FF]">Каталог</a>
+          <a href="#engines" class="hover:text-[#00F0FF]">Двигуни</a>
+          <a href="#faq" class="hover:text-[#00F0FF]">FAQ</a>
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="hover:text-[#00F0FF]">GitHub</a>
+        </div>
+
+        <a href="#top" aria-label="Повернутися нагору"
+          class="inline-flex items-center justify-center min-w-[48px] min-h-[48px] rounded-xl border border-white/15 bg-white/5 text-[#00F0FF] hover:border-[#00F0FF]">
+          ↑
+        </a>
+      </div>
+
+      <p class="mt-6 text-xs text-[#94A3B8] leading-relaxed">
+        Дисклеймер: ціни войсбанків та статуси Commercial Use наведено в довідкових цілях. Перед комерційним релізом завжди перевіряйте актуальну EULA на офіційному сайті правовласника (Crypton Future Media, Dreamtonics, TWINDRILL, INTERNET Co., Ltd.). © 2026 VocaMatch.
+      </p>
+    </div>
+  </footer>
+
+  <!-- GLOBAL STICKY AUDIO PLAYER BAR (shown when playing) -->
+  <div id="global-player-bar" class="hidden fixed bottom-16 md:bottom-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-3xl glass-panel rounded-2xl p-3 sm:px-5 border border-[#00F0FF]/50 shadow-2xl">
+    <div class="flex items-center gap-3 sm:gap-4">
+      <img id="gp-avatar" src="./assets/characters/miku-v4x.webp" alt="" width="44" height="44" class="w-11 h-11 rounded-xl object-cover shrink-0 border border-white/15">
+      <div class="min-w-0 flex-1">
+        <div id="gp-name" class="font-display font-bold text-sm text-white truncate">—</div>
+        <div id="gp-track" class="text-xs text-[#00F0FF] truncate">—</div>
+      </div>
+      <div class="hidden sm:flex items-center gap-2 w-40">
+        <label for="gp-seek" class="sr-only">Позиція треку</label>
+        <input id="gp-seek" type="range" min="0" max="100" value="0" class="audio-seek w-full">
+        <span id="gp-time" class="font-mono-tech text-[11px] text-[#94A3B8] shrink-0">0:00</span>
+      </div>
+      <button id="gp-play-btn" type="button" aria-label="Пауза або відтворення"
+        class="inline-flex items-center justify-center min-w-[48px] min-h-[48px] rounded-xl bg-[#00F0FF] text-[#0B0C10] font-bold">
+        ❚❚
+      </button>
+      <button id="gp-close-btn" type="button" aria-label="Закрити плеєр"
+        class="inline-flex items-center justify-center min-w-[48px] min-h-[48px] rounded-xl bg-white/5 text-[#CBD5E1] hover:text-white">
+        ✕
+      </button>
+    </div>
+  </div>
+
+  <!-- MOBILE BOTTOM STICKY CTA BAR -->
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#12141D]/95 border-t border-white/10 p-2.5">
+    <a href="#configurator" class="btn-primary w-full inline-flex items-center justify-center rounded-xl font-semibold text-sm">
+      Запустити конфігуратор
+    </a>
+  </div>
+
+  <!-- SUCCESS MODAL (Feedback Form) -->
+  <div id="success-modal" role="dialog" aria-modal="true" aria-labelledby="success-modal-title"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
+    <div class="glass-panel rounded-2xl p-6 sm:p-8 max-w-md w-full border border-[#00F0FF]/40 text-center">
+      <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-[#10B981]/20 text-[#10B981] flex items-center justify-center text-2xl font-bold">✓</div>
+      <h3 id="success-modal-title" class="font-display font-bold text-2xl text-white mb-2">Запит успішно надіслано!</h3>
+      <p class="text-sm text-[#CBD5E1] mb-6">
+        Дякуємо за звернення. Ми перевіримо запропонований войсбанк та зв'яжемося з вами найближчим часом.
+      </p>
+      <button id="success-modal-close" type="button" class="btn-primary w-full rounded-xl font-semibold text-sm">
+        Чудово, закрити
+      </button>
+    </div>
+  </div>
+
+  <!-- External Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/js/glightbox.min.js" defer></script>
+
+  <!-- App Modules -->
+  <script src="./js/main.js" defer></script>
+  <script src="./js/audioplayer.js" defer></script>
+  <script src="./js/catalog.js" defer></script>
+  <script src="./js/configurator.js" defer></script>
+  <script src="./js/forms.js" defer></script>
+</body>
+</html>
