@@ -69,3 +69,9 @@ python -m http.server 8080
 ## Disclaimer
 
 Voicebank prices, availability, and `Commercial Use` statuses shown on VocaMatch are provided for informational and reference purposes only. Always verify current licensing terms and EULA guidelines directly with the respective rights holders before commercial release.
+
+## License
+
+The source code of this repository is licensed under the **GNU General Public License v3.0** ([GPL-3.0](./LICENSE)) — derivative works distributed to others must also be made available under compatible open-source terms.
+
+Note that third-party vocal synthesis engines, voicebanks, character names, artwork, and audio demos remain subject to their respective developers' and rights holders' licensing terms (such as EULA, Piapro Character License, or community voicebank guidelines).
